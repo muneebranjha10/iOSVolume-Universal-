@@ -1,1 +1,1 @@
-<resources><string name="service_description">Optional volume button remapping to the custom volume panel. No window content, text or screenshots are accessed. Disable the service to restore native volume buttons.</string></resources>
+<resources><string name="service_description">Shows a custom panel when local volume changes. Optional volume key replacement after a successful overlay test. No screen content, text, screenshots or network access. Disable to restore native controls.</string></resources>

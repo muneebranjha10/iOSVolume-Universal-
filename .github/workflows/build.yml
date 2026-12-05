@@ -27,9 +27,9 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
           "$BUILD_TOOLS/aapt" dump badging "$APK" | head -15
           mkdir -p dist
-          cp "$APK" dist/iOSVolume-Universal-v0.3.0-alpha.apk
+          cp "$APK" dist/iOSVolume-Universal-v0.4.0-alpha.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: iOSVolume-Universal-v0.3.0-alpha
-          path: dist/iOSVolume-Universal-v0.3.0-alpha.apk
+          name: iOSVolume-Universal-v0.4.0-alpha
+          path: dist/iOSVolume-Universal-v0.4.0-alpha.apk
           if-no-files-found: error

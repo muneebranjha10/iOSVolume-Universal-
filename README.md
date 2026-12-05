@@ -1,7 +1,11 @@
-# iOS Volume Bar Universal
+# iOS Volume Bar Universal — 0.1.0 alpha
 
-Independent rootless port of [iOSVolume](https://github.com/muneebranjha10/iOSVolume), by s23_hype. Development preview; device compatibility and builds are not yet verified.
+Rootless experimental port of [iOSVolume](https://github.com/muneebranjha10/iOSVolume) by s23_hype. Android 13+ initially because the original rendering code uses RuntimeShader. No LSPosed, network permission, screen capture or accessibility content retrieval.
 
-The intended backend uses an opt-in AccessibilityService for volume buttons and AudioManager for local volume. The app does not read accessibility window content, collect text, capture screens or use the network. Native volume controls remain the fallback when the service is disabled or cannot handle a key. No root or LSPosed needed.
+## Setup
+Download the debug APK from a successful Actions run, install, open the app, read the disclosure, enable custom volume controls and enable the service in Android Accessibility settings. Disable the switch or service to restore stock controls. If the overlay cannot attach, native volume events pass through.
 
-Original renderer and third-party license notices will be preserved in the port. Live optical backdrop sampling is not part of the first milestone.
+## Scope
+Original capsule, spring animation and edge rail source retained. Volume buttons adjust local media or call volume via AudioManager. The alpha intentionally uses classic material, does not replace the lock-screen panel and does not implement per-app volume, expanded mixer or live optical capture. OEM compatibility, Bluetooth routing, repeated keys, accessibility-service conflicts and calls require testing. The initial release is not a verified production APK.
+
+Original GPLv3 license and third-party attribution retained. See LICENSE and app/src/main/assets/licenses.

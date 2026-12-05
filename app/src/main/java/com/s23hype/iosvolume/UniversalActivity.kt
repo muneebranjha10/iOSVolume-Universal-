@@ -114,7 +114,7 @@ class UniversalActivity : Activity() {
   root.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
   val summary=card()
   progress=addText(summary,"",13f,muted)
-  action=button(summary,"Start setup",true){when{!enabled()->setEnabled(true);!VolumeAccessibilityService.connected()->accessibility();else->test()}}
+  action=button(summary,"Start setup",true){when{!enabled()->{setEnabled(true);render()};!VolumeAccessibilityService.connected()->accessibility();else->test()}}
   when(page){0->setup();1->style();else->help()}
   setContentView(root);updateStatus()
  }

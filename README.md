@@ -1,11 +1,13 @@
-# iOS Volume Bar Universal — 0.2.0 alpha
+# iOS Volume Bar Universal — 0.3.0 alpha
 
 Rootless experimental port of [iOSVolume](https://github.com/muneebranjha10/iOSVolume) by s23_hype. Android 13+. No LSPosed, network permission, screen capture or accessibility content retrieval.
 
-## Testing
-Install only an APK from a successful Actions run. Open the app, enable custom controls, then enable its accessibility service. Return to the app and check that the service is CONNECTED. Use Test overlay to verify rendering independently of key filtering. Press volume buttons and check the counter. If the counter stays at zero, try the opt-in compatibility observer; it shows a custom panel on observed volume changes but cannot hide the stock panel. Disable the service to restore native behavior.
+## First launch
+Install the APK from a successful Actions run. Open the Setup tab, enable custom controls, open Accessibility settings and enable iOS Volume Bar Universal under Installed apps (or Downloaded apps). Return to Setup and confirm READY / CONNECTED. Tap Test overlay and look for the capsule; then press the hardware volume keys. The app displays a live event counter and service status. If Android restricts Accessibility for sideloaded apps, review App info only if you trust this APK; do not circumvent device or administrator restrictions.
+
+The Style tab contains a local interactive renderer preview (no permission or real volume changes) and appearance controls. Help includes a diagnostic report, optional compatibility observer and instructions for restoring stock controls.
 
 ## Scope
-Original capsule, spring animation, edge rail and edge lighting sources retained. A safe slider fallback is available if the original renderer fails. Volume buttons adjust local media or call volume via AudioManager where supported. Locked screens retain stock behavior. No per-app volume, expanded mixer or live optical capture. No device compatibility guarantee. CI uses the original project's Android SDK setup and verifies the APK signature before publishing an artifact.
+Original capsule, spring animation, edge rail and edge lighting sources retained. Safe slider fallback if renderer fails. Volume buttons adjust local media or call volume via AudioManager where supported. Locked screens retain stock behavior. Compatibility observer may show alongside the native panel. No per-app volume, expanded mixer or live optical capture. No device compatibility guarantee.
 
 Original GPLv3 license and third-party attribution retained. See LICENSE and app/src/main/assets/licenses.

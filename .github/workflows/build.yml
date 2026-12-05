@@ -10,14 +10,26 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.12'
-      - run: sdkmanager 'platforms;android-36'
+          gradle-version: '9.6.0'
+      - name: Install Android SDK
+        run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          (yes || true) | sdkmanager --licenses >/dev/null
+          sdkmanager 'platforms;android-36'
       - run: gradle --no-daemon :app:assembleDebug
+      - name: Verify and name APK
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$BUILD_TOOLS/apksigner" verify --verbose "$APK"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" | head -15
+          mkdir -p dist
+          cp "$APK" dist/iOSVolume-Universal-v0.2.0-alpha.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: iOSVolume-Universal-alpha
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: iOSVolume-Universal-v0.2.0-alpha
+          path: dist/iOSVolume-Universal-v0.2.0-alpha.apk
           if-no-files-found: error
